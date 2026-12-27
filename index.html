@@ -3,93 +3,139 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Javaria Rajab | Frontend Developer</title>
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
 html{scroll-behavior:smooth}
-body{color:#0f172a;background:#f8fafc;line-height:1.6}
-#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#7c3aed,#ec4899);width:0;z-index:99}
-nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:16px 6%;display:flex;justify-content:space-between;align-items:center;z-index:50;box-shadow:0 2px 20px #0001}
-nav b{font-size:22px;color:#7c3aed}
-nav a{color:#0f172a;text-decoration:none;margin-left:22px;font-weight:600}
+body{background:#070714;color:white;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(7,7,20,.85);backdrop-filter:blur(12px);z-index:50}
+nav b{font-size:24px}nav b span{color:#a855f7}
+nav a{color:white;text-decoration:none;margin-left:24px;font-weight:600}
 nav a:hover{color:#ec4899}
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;background:radial-gradient(circle at 20% 20%,#ede9fe,transparent 40%),radial-gradient(circle at 80% 80%,#fce7f3,transparent 40%),white}
-.badge{display:inline-block;background:#ede9fe;color:#7c3aed;padding:8px 18px;border-radius:30px;font-weight:700;margin-bottom:20px}
-.hero h1{font-size:60px;line-height:1.1}
-.hero h1 span{background:linear-gradient(90deg,#7c3aed,#ec4899);-webkit-background-clip:text;color:transparent}
-.hero p{font-size:21px;color:#475569;margin:22px auto;max-width:650px}
-.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#ec4899);color:white;padding:15px 32px;border-radius:12px;text-decoration:none;font-weight:700;transition:.3s;border:none;cursor:pointer;font-size:16px}
-.btn:hover{transform:translateY(-4px);box-shadow:0 15px 30px #7c3aed55}
-.btn2{background:white;color:#7c3aed;border:2px solid #7c3aed;margin-left:10px}
-section{padding:90px 6%;max-width:1150px;margin:auto}
-h2{font-size:38px;text-align:center;margin-bottom:12px}
-.sub{text-align:center;color:#64748b;margin-bottom:45px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.card{background:white;padding:32px;border-radius:20px;box-shadow:0 10px 35px #00000012;transition:.35s}
-.card:hover{transform:translateY(-10px)}
-.card h3{color:#7c3aed;margin-bottom:10px}
-.icon{font-size:38px;margin-bottom:14px}
-.bar{background:#e2e8f0;height:12px;border-radius:20px;margin:8px 0 24px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#ec4899);transition:1.4s;border-radius:20px}
-.filter{text-align:center;margin-bottom:30px}
-.filter button{padding:10px 22px;margin:5px;border:2px solid #7c3aed;background:white;color:#7c3aed;border-radius:30px;cursor:pointer;font-weight:700}
-.filter button:hover{background:#7c3aed;color:white}
-.tag{display:inline-block;background:#ede9fe;color:#7c3aed;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;margin:12px 4px}
-.timeline{border-left:3px solid #ddd6fe;padding-left:28px;max-width:700px;margin:auto}
-.timeline div{margin-bottom:32px;position:relative}
-.timeline div:before{content:'';position:absolute;left:-38px;top:5px;width:16px;height:16px;background:#ec4899;border-radius:50%}
-.review{background:white;padding:40px;border-radius:20px;text-align:center;box-shadow:0 10px 35px #00000012;max-width:750px;margin:auto;font-size:20px}
-details{background:white;padding:20px 24px;border-radius:14px;margin-bottom:14px;box-shadow:0 5px 20px #0000000d;cursor:pointer}
-summary{font-weight:700}
-input,textarea{width:100%;padding:15px;margin-bottom:16px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px}
-form{max-width:600px;margin:auto;background:white;padding:35px;border-radius:20px;box-shadow:0 10px 35px #00000012}
-footer{background:#0f172a;color:white;text-align:center;padding:45px 20px}
-#topBtn{position:fixed;right:22px;bottom:22px;background:#7c3aed;color:white;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;display:none;z-index:60}
-@media(max-width:700px){.hero h1{font-size:40px}nav a{display:none}}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 20px 70px;position:relative}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 6s ease-in-out infinite alternate}
+.orb1{width:340px;height:340px;background:#7c3aed;top:8%;left:5%}
+.orb2{width:300px;height:300px;background:#ec4899;bottom:8%;right:5%;animation-delay:1s}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-45px)}}
+.hero div{position:relative;z-index:2}
+.badge{display:inline-block;border:1px solid #a855f7;color:#d8b4fe;padding:8px 20px;border-radius:30px;margin-bottom:24px;background:#a855f722}
+.hero h1{font-size:66px;line-height:1.08}
+.grad{background:linear-gradient(90deg,#a855f7,#ec4899,#f59e0b);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:21px;color:#cbd5e1;max-width:680px;margin:24px auto}
+.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#ec4899);color:white;padding:16px 34px;border-radius:14px;text-decoration:none;font-weight:800;border:none;cursor:pointer;font-size:16px;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px #ec489966}
+.btn2{background:transparent;border:2px solid #475569;margin-left:10px}
+.marquee{overflow:hidden;background:#0f0f24;padding:20px 0;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22}
+.marquee div{display:flex;gap:45px;white-space:nowrap;font-size:21px;font-weight:800;color:#94a3b8;animation:move 18s linear infinite;width:max-content}
+@keyframes move{to{transform:translateX(-50%)}}
+section{padding:95px 6%;max-width:1180px;margin:auto}
+h2{font-size:42px;text-align:center}
+.sub{text-align:center;color:#94a3b8;margin:12px 0 48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.card{background:linear-gradient(160deg,#15152e,#0d0d20);border:1px solid #ffffff1c;border-radius:22px;padding:30px;transition:.35s}
+.card:hover{transform:translateY(-12px);border-color:#a855f7;box-shadow:0 25px 50px #00000088}
+.card h3{font-size:24px;margin:14px 0 8px}
+.card p{color:#cbd5e1}
+.thumb{height:175px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.t1{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.t2{background:linear-gradient(135deg,#0891b2,#22c55e)}
+.t3{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.tag{display:inline-block;background:#a855f72b;color:#d8b4fe;padding:5px 13px;border-radius:20px;font-size:13px;font-weight:700;margin:14px 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;text-align:center}
+.stat{background:#101024;border:1px solid #ffffff1c;border-radius:20px;padding:32px}
+.stat h3{font-size:44px;color:#ec4899}
+.bar{background:#1e293b;height:12px;border-radius:20px;margin:8px 0 26px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);border-radius:20px}
+details{background:#101024;border:1px solid #ffffff1c;padding:21px 24px;border-radius:16px;margin-bottom:14px;cursor:pointer}
+summary{font-weight:800}
+input,textarea{width:100%;padding:16px;margin-bottom:16px;background:#0d0d20;border:1px solid #334155;border-radius:13px;color:white;font-size:16px}
+form{max-width:620px;margin:auto;background:#101024;padding:36px;border-radius:22px;border:1px solid #ffffff1c}
+footer{text-align:center;padding:48px 20px;background:#05050f;color:#94a3b8}
+@media(max-width:700px){.hero h1{font-size:42px}nav a{display:none}}
 </style>
 </head>
 <body>
-<div id="progress"></div>
-<nav><b>Javaria.</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Javaria<span>.</span></b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
 
-<div class="hero"><div>
-<div class="badge">Available for Work</div>
-<h1>Hi, I am Javaria Rajab<br><span id="typing"></span></h1>
-<p>I build fast, responsive and animated websites that look professional on mobile and desktop.</p>
+<div class="hero"><div class="orb orb1"></div><div class="orb orb2"></div><div>
+<div class="badge">● Available for Work</div>
+<h1>Hi, I am Javaria Rajab<br><span class="grad" id="typing"></span></h1>
+<p>I design and build premium, fast and animated websites that impress visitors on every device.</p>
 <a class="btn" href="#projects">View My Work</a>
-<a class="btn btn2" href="#contact">Contact Me</a>
+<a class="btn btn2" href="#contact">Hire Me</a>
 </div></div>
 
-<section id="about" data-aos="fade-up">
-<h2>About Me</h2><p class="sub">Frontend developer from Lahore, Pakistan</p>
-<p style="text-align:center;font-size:18px;max-width:800px;margin:auto">I specialise in HTML, CSS, JavaScript and web animation with GSAP and AOS. I also build AI automations for auto-replies and smart workflows. My focus is clean design, smooth animation and a great user experience.</p>
+<div class="marquee"><div><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span><span>Animation</span><span>AI Automation</span><span>【entity-GitHub¦canonical_name=GitHub】</span><span>Responsive Design</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span><span>Animation</span><span>AI Automation</span><span>【entity-GitHub¦canonical_name=GitHub】</span><span>Responsive Design</span></div></div>
+
+<section id="about">
+<h2>About <span class="grad">Me</span></h2><p class="sub">Frontend developer from Lahore, Pakistan</p>
+<p style="text-align:center;font-size:19px;color:#cbd5e1;max-width:820px;margin:0 auto 45px">I specialise in modern web design, smooth animation and AI automation. Every project I build is responsive, fast and made to impress.</p>
+<div class="stats">
+<div class="stat"><h3>10+</h3><p>Projects Done</p></div>
+<div class="stat"><h3>15+</h3><p>Animations</p></div>
+<div class="stat"><h3>100%</h3><p>Responsive</p></div>
+<div class="stat"><h3>24/7</h3><p>AI Automation</p></div>
+</div>
 </section>
 
-<section id="skills" data-aos="fade-up">
-<h2>My Skills</h2><p class="sub">Tools and technologies I work with</p>
-<p><b>HTML and CSS</b> - 90%</p><div class="bar"><div class="fill" data-w="90%"></div></div>
-<p><b>JavaScript</b> - 75%</p><div class="bar"><div class="fill" data-w="75%"></div></div>
-<p><b>GSAP and Web Animation</b> - 85%</p><div class="bar"><div class="fill" data-w="85%"></div></div>
-<p><b>AI Automation</b> - 70%</p><div class="bar"><div class="fill" data-w="70%"></div></div>
+<section id="skills">
+<h2>My <span class="grad">Skills</span></h2><p class="sub">What I am good at</p>
+<p><b>HTML and CSS</b> - 90%</p><div class="bar"><div class="fill" style="width:90%"></div></div>
+<p><b>JavaScript</b> - 75%</p><div class="bar"><div class="fill" style="width:75%"></div></div>
+<p><b>Web Animation and GSAP</b> - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
+<p><b>AI Automation</b> - 70%</p><div class="bar"><div class="fill" style="width:70%"></div></div>
 </section>
 
 <section>
-<h2 data-aos="zoom-in">What I Do</h2><p class="sub">Services I offer</p>
+<h2>What <span class="grad">I Do</span></h2><p class="sub">My services</p>
 <div class="cards">
-<div class="card" data-aos="fade-up"><div class="icon">💻</div><h3>Website Development</h3><p>Responsive business and portfolio websites built with clean code.</p></div>
-<div class="card" data-aos="fade-up"><div class="icon">✨</div><h3>Web Animation</h3><p>Scroll, hover, parallax, loading and 3D animations that feel smooth.</p></div>
-<div class="card" data-aos="fade-up"><div class="icon">🤖</div><h3>AI Automation</h3><p>Auto-reply systems and AI workflows that save time every day.</p></div>
+<div class="card"><div class="thumb t1">💻</div><h3>Website Development</h3><p>Premium business and portfolio websites with clean, fast code.</p></div>
+<div class="card"><div class="thumb t2">✨</div><h3>Web Animation</h3><p>Scroll, hover, parallax, loading and 3D animations.</p></div>
+<div class="card"><div class="thumb t3">🤖</div><h3>AI Automation</h3><p>Smart auto-reply systems and AI workflows that save time.</p></div>
 </div>
 </section>
 
 <section id="projects">
-<h2 data-aos="zoom-in">My Projects</h2><p class="sub">Click a button to filter projects</p>
-<div class="filter">
-<button onclick="filterP('all')">All</button>
-<button onclick="filterP('website')">Website</button>
-<button onclick="filterP('animation')">Animation</button>
-<button onclick="filterP('ai')">AI</button>
-</div>
+<h2>Featured <span class="grad">Projects</span></h2><p class="sub">My best work</p>
 <div class="cards">
-<div class="card project website animation" data-aos="fade-up"><h3>Portfolio Website</h3><p>Professional animated portfolio with GSAP, AOS, filter, reviews and FAQ.</p><span class="tag">HTML</span><span class="tag">GSAP</span><br><a class="btn" href="https://jiya2012.github.io/portfolio/">View Project</a></div>
-<div class="card project ai" data-aos="fade-up"><h3>AI Auto-Reply</h3><p>Automation that replies to form enquiries automatically using AI.</p><span class="tag">AI</span><span class="tag">Automation</span><br><a class="btn" href="#contact">View Project</a></div
+<div class="card"><div class="thumb t1">🌐</div><h3>Portfolio Website</h3><p>This premium animated portfolio, live on 【entity-GitHub¦canonical_name=GitHub】 Pages.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><br><a class="btn" href="https://jiya2012.github.io/portfolio/">Live Demo</a></div>
+<div class="card"><div class="thumb t2">🤖</div><h3>AI Auto-Reply System</h3><p>Automation that answers form enquiries instantly with AI.</p><span class="tag">AI</span><span class="tag">Automation</span><br><a class="btn" href="#contact">Live Demo</a></div>
+<div class="card"><div class="thumb t3">🎬</div><h3>Animation Showcase</h3><p>Hover, keyframes, scroll reveal and loading animation demos.</p><span class="tag">GSAP</span><span class="tag">AOS</span><br><a class="btn" href="#skills">Live Demo</a></div>
+</div>
+</section>
+
+<section>
+<h2>Client <span class="grad">Reviews</span></h2><p class="sub">What people say about my work</p>
+<div class="cards">
+<div class="card"><h3>⭐⭐⭐⭐⭐</h3><p>Very professional website. Smooth animation and beautiful design.</p><br><b>Happy Client</b></div>
+<div class="card"><h3>⭐⭐⭐⭐⭐</h3><p>Fast delivery and the website looks great on mobile too.</p><br><b>Business Owner</b></div>
+<div class="card"><h3>⭐⭐⭐⭐⭐</h3><p>The AI automation saved us so much time every day.</p><br><b>Team Manager</b></div>
+</div>
+</section>
+
+<section>
+<h2>Frequently Asked <span class="grad">Questions</span></h2><p class="sub">Click a question</p>
+<details><summary>Do you make mobile friendly websites?</summary><p>Yes, every website works perfectly on mobile, tablet and desktop.</p></details>
+<details><summary>How long does a website take?</summary><p>A portfolio website usually takes 2 to 3 days.</p></details>
+<details><summary>How can I start a project?</summary><p>Send me a message using the contact form below.</p></details>
+</section>
+
+<section id="contact">
+<h2>Let's Work <span class="grad">Together</span></h2><p class="sub">Send me a message</p>
+<form onsubmit="event.preventDefault();alert('Thank you! Your message has been sent.')">
+<input placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Tell me about your project" rows="5" required></textarea>
+<button class="btn" style="width:100%">Send Message</button>
+</form>
+</section>
+
+<footer><h3>Javaria Rajab</h3><p>Frontend Developer | Lahore, Pakistan</p><p>github.com/jiya2012</p></footer>
+
+<script>
+const words=["Frontend Developer","Web Animator","AI Automation Builder"];let w=0,i=0;
+function type(){let word=words[w];document.getElementById("typing").textContent=word.slice(0,++i);
+if(i===word.length)setTimeout(()=>{i=0;w=(w+1)%words.length;type()},1600);else setTimeout(type,80)}
+type();
+</script>
+</body>
+</html>
