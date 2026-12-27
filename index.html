@@ -5,50 +5,39 @@
 <title>Javaria Rajab - Portfolio</title>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
-  body { text-align:center; color:#222; }
-  #loader {
-    position:fixed; inset:0; background:white;
-    display:flex; align-items:center; justify-content:center; z-index:10;
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+  body{text-align:center;color:#222}
+  #loader{position:fixed;inset:0;background:white;display:flex;align-items:center;justify-content:center;z-index:10}
+  .spin{width:60px;height:60px;border-radius:50%;border:8px solid #eee;border-top:8px solid purple;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero{padding:80px 20px;color:white;background:linear-gradient(135deg,purple,#ec4899)}
+  .circle{
+    width:110px;height:110px;margin:0 auto 20px;background:white;color:purple;
+    font-size:55px;font-weight:bold;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    animation:bounce 1.5s infinite alternate;
   }
-  .spin {
-    width:60px; height:60px; border-radius:50%;
-    border:8px solid #eee; border-top:8px solid purple;
-    animation:spin 1s linear infinite;
-  }
-  @keyframes spin { to { transform:rotate(360deg); } }
-  .hero { padding:100px 20px; background:#f3e8ff; }
-  .hero h1 { font-size:48px; color:purple; animation:fadeUp 1.2s ease; }
-  .hero p { font-size:20px; margin:15px 0 25px; animation:fadeUp 1.2s ease .4s both; }
-  @keyframes fadeUp {
-    from { opacity:0; transform:translateY(40px); }
-    to { opacity:1; transform:translateY(0); }
-  }
-  button {
-    background:purple; color:white; border:none;
-    padding:14px 28px; font-size:18px; border-radius:10px;
-    cursor:pointer; transition:.3s;
-  }
-  button:hover { background:#ec4899; transform:scale(1.1); }
-  section { padding:70px 20px; }
-  .cards { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
-  .card {
-    width:250px; padding:30px 20px; background:white;
-    border-radius:15px; box-shadow:0 5px 20px #ddd; transition:.3s;
-  }
-  .card:hover { transform:translateY(-10px); }
-  .card h3 { color:purple; margin-bottom:10px; }
-  footer { background:purple; color:white; padding:30px; }
-  @media(max-width:600px){ .hero h1{font-size:34px;} }
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+  .hero h1{font-size:48px}
+  .hero p{font-size:22px;margin:15px 0 25px;min-height:30px}
+  button{background:white;color:purple;border:none;padding:14px 28px;font-size:18px;border-radius:10px;cursor:pointer;transition:.3s;font-weight:bold}
+  button:hover{transform:scale(1.1)}
+  section{padding:70px 20px}
+  .cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .card{width:250px;padding:30px 20px;background:white;border-radius:15px;box-shadow:0 5px 20px #ddd;transition:.3s}
+  .card:hover{transform:translateY(-10px) scale(1.03)}
+  .card h3{color:purple;margin-bottom:10px}
+  footer{background:purple;color:white;padding:30px}
+  @media(max-width:600px){.hero h1{font-size:34px}}
 </style>
 </head>
 <body>
-
 <div id="loader"><div class="spin"></div></div>
 
 <div class="hero">
-  <h1>Hi, I am Javaria Rajab</h1>
-  <p>I make animated and responsive websites</p>
+  <div class="circle">J</div>
+  <h1 class="gsap">Hi, I am Javaria Rajab</h1>
+  <p>I am a <span id="typing"></span></p>
   <button onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See My Work</button>
 </div>
 
@@ -57,7 +46,7 @@
   <div class="cards">
     <div class="card"><h3>HTML & CSS</h3><p>Clean and responsive design</p></div>
     <div class="card"><h3>JavaScript</h3><p>Interactive websites</p></div>
-    <div class="card"><h3>Animation</h3><p>Hover, scroll and loading effects</p></div>
+    <div class="card"><h3>Animation</h3><p>GSAP, AOS, hover and scroll effects</p></div>
   </div>
 </section>
 
@@ -70,15 +59,24 @@
   </div>
 </section>
 
-<footer>
-  <h2>Contact Me</h2>
-  <p>GitHub: github.com/jiya2012</p>
-</footer>
+<footer><h2>Contact Me</h2><p>GitHub: github.com/jiya2012</p></footer>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
   AOS.init();
-  setTimeout(()=>{ document.getElementById('loader').style.display='none'; },1000);
+  gsap.from(".gsap",{y:50,opacity:0,duration:1.2});
+  setTimeout(()=>document.getElementById('loader').style.display='none',1000);
+
+  const words=["Frontend Developer","Web Animator","Website Designer"];
+  let w=0,i=0;
+  function type(){
+    let word=words[w];
+    document.getElementById("typing").textContent=word.slice(0,++i);
+    if(i===word.length){ setTimeout(()=>{i=0;w=(w+1)%words.length;type()},1500); }
+    else setTimeout(type,90);
+  }
+  type();
 </script>
 </body>
 </html>
