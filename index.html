@@ -1,139 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAVARIA RAJAB® — Creative Developer</title>
+<title>Javaria | Creative Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-html{scroll-behavior:smooth}
-body{background:#e8e3d9;color:#111;overflow-x:hidden}
-::selection{background:#ff4d00;color:white}
-nav{position:fixed;top:0;width:100%;padding:20px 4%;display:flex;justify-content:space-between;z-index:50;mix-blend-mode:difference;color:white;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:1px}
-nav a{color:white;text-decoration:none;margin-left:26px}
-.hero{min-height:100vh;padding:120px 4% 40px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.hero small{font-weight:800;letter-spacing:3px;text-transform:uppercase}
-.hero h1{font-size:17vw;line-height:.82;letter-spacing:-.04em;text-transform:uppercase;font-weight:900}
-.hero h1 span{color:#ff4d00}
-.hero h2{font-size:8.5vw;line-height:.9;text-transform:uppercase;font-weight:900;-webkit-text-stroke:2px #111;color:transparent}
-.row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:35px;flex-wrap:wrap}
-.row p{max-width:430px;font-size:19px;line-height:1.5}
-.circle{width:145px;height:145px;border:2px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;text-transform:uppercase;animation:spin 9s linear infinite;flex-shrink:0}
-@keyframes spin{to{transform:rotate(360deg)}}
-.marquee{background:#111;color:#e8e3d9;overflow:hidden;padding:18px 0;transform:rotate(-2deg) scale(1.03)}
-.marquee div{display:flex;gap:40px;width:max-content;white-space:nowrap;font-size:34px;font-weight:900;text-transform:uppercase;animation:move 16s linear infinite}
-.marquee span{color:#ff4d00}
-@keyframes move{to{transform:translateX(-50%)}}
-section{padding:110px 4%}
-.label{font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#ff4d00;margin-bottom:18px}
-.big{font-size:7vw;line-height:.95;text-transform:uppercase;font-weight:900;letter-spacing:-.03em}
-.big em{font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0}
-.work{margin-top:60px;border-top:2px solid #111}
-.project{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:center;padding:34px 10px;border-bottom:2px solid #111;text-decoration:none;color:#111;transition:.35s}
-.project:hover{background:#111;color:#e8e3d9;padding-left:30px}
-.project:hover .yr{color:#ff4d00}
-.project h3{font-size:5.2vw;line-height:1;text-transform:uppercase;font-weight:900}
-.project p{opacity:.65;margin-top:8px}
-.yr{font-weight:900;font-size:20px}
-.arrow{font-size:52px}
-.gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:55px}
-.gallery img{width:100%;height:520px;object-fit:cover;filter:grayscale(100%);transition:.5s}
-.gallery img:hover{filter:grayscale(0);transform:scale(.985)}
-.gallery img:last-child{height:380px;margin-top:110px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:2px solid #111;margin-top:55px}
-.skill{padding:34px;border:1px solid #111;transition:.3s}
-.skill:hover{background:#ff4d00;color:white}
-.skill h3{font-size:34px;text-transform:uppercase;line-height:1.05}
-.skill p{margin-top:12px;opacity:.75}
-.dark{background:#111;color:#e8e3d9}
-.dark .big em{color:#ff4d00}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px;margin-top:60px}
-.stat h3{font-size:76px;line-height:1;color:#ff4d00}
-.stat p{text-transform:uppercase;font-weight:800;letter-spacing:2px;opacity:.7}
-.contact{text-align:center;padding:130px 4%}
-.contact a.mail{font-size:6.2vw;font-weight:900;text-transform:uppercase;color:#111;text-decoration:none;line-height:1;display:block;margin:30px 0}
-.contact a.mail:hover{color:#ff4d00}
-.btn{display:inline-block;background:#111;color:#e8e3d9;padding:18px 38px;border-radius:50px;text-decoration:none;font-weight:900;text-transform:uppercase;transition:.3s}
-.btn:hover{background:#ff4d00;transform:scale(1.06)}
-footer{padding:28px 4%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;border-top:2px solid #111;font-weight:800;text-transform:uppercase;font-size:13px}
-@media(max-width:750px){
-.hero h1{font-size:21vw}.hero h2{font-size:12vw}
-.project{grid-template-columns:1fr}.arrow{display:none}
-.gallery{grid-template-columns:1fr}.gallery img,.gallery img:last-child{height:320px;margin:0}
-nav a{display:none}
+:root {
+  --bg: #08080d;
+  --card: #11111b;
+  --text: #f5f3ff;
+  --muted: #aaa5bd;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(8,8,13,.85);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  background: linear-gradient(90deg,var(--purple),var(--pink));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--pink);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: var(--purple);
+  filter: blur(160px);
+  opacity: .25;
+  right: 5%;
+  top: 20%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  padding-top: 70px;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid rgba(168,85,247,.4);
+  background: rgba(168,85,247,.1);
+  color: #d8b4fe;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.gradient {
+  background: linear-gradient(90deg,var(--purple),var(--pink));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  line-height: 1.9;
+  margin: 25px 0 32px;
+  font-size: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: .3s;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,var(--purple),var(--pink));
+  color: white;
+  box-shadow: 0 5px 25px rgba(168,85,247,.25);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(168,85,247,.25);
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title h2 {
+  font-size: clamp(30px,5vw,43px);
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 20px;
+  line-height: 1.9;
+  color: var(--muted);
+  text-align: center;
+}
+
+.about-box strong {
+  color: white;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+}
+
+.skill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: .3s;
+}
+
+.skill:hover {
+  transform: translateY(-7px);
+  border-color: var(--purple);
+}
+
+.skill .icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.skill h3 {
+  font-size: 15px;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: var(--pink);
+}
+
+.project-number {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project h3 {
+  font-size: 22px;
+  margin: 14px 0 10px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d8b4fe;
+  font-size: 13px;
+}
+
+.contact-box {
+  background: linear-gradient(135deg,rgba(168,85,247,.13),rgba(236,72,153,.08));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  text-align: center;
+  padding: 55px 25px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 15px auto 25px;
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:750px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #101019;
+    padding: 25px;
+    flex-direction: column;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active { display: flex; }
+
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .projects-grid { grid-template-columns: 1fr; }
+  section { padding: 75px 0; }
+  .about-box { padding: 25px; }
 }
 </style>
 </head>
+
 <body>
-<nav><div>Javaria Rajab®</div><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div><div>Lahore, PK</div></nav>
 
-<div class="hero">
-<small>Portfolio ©2026 — Creative Developer</small>
-<h1>Javaria<span>.</span></h1>
-<h2>Rajab</h2>
-<div class="row">
-<p>I design and build award-worthy websites with bold typography, smooth animation and AI automation. Based in Lahore, working worldwide.</p>
-<div class="circle">Scroll<br>Down ↓<br>Scroll</div>
-</div>
-</div>
+<nav>
+  <div class="container nav-content">
+    <a href="#home" class="logo">J.</a>
 
-<div class="marquee"><div>
-<span>★</span> Creative Developer <span>★</span> Web Animation <span>★</span> AI Automation <span>★</span> UI Design
-<span>★</span> Creative Developer <span>★</span> Web Animation <span>★</span> AI Automation <span>★</span> UI Design
-</div></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="glow"></div>
+  <div class="container hero-content">
+    <span class="tag">✦ Welcome to my creative world</span>
+
+    <h1>
+      Hi, I'm <span class="gradient">Javaria</span><br>
+      Creative Developer.
+    </h1>
+
+    <p>
+      I love turning creative ideas into beautiful digital experiences.
+      I'm learning web development and exploring the exciting world of technology.
+    </p>
+
+    <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+    <a href="#about" class="btn btn-outline">About Me</a>
+  </div>
+</section>
 
 <section id="about">
-<div class="label">(01) — About Me</div>
-<div class="big">I make websites people <em>remember,</em> not just visit.</div>
-<div class="gallery">
-<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1100" alt="Coding">
-<img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=900" alt="Creative tech">
-</div>
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>About <span class="gradient">Me</span></h2>
+      <p>A little introduction about who I am.</p>
+    </div>
+
+    <div class="about-box reveal">
+      Hello! I'm <strong>Javaria Rajab</strong>, a creative learner
+      passionate about technology, coding, and design.
+      <br><br>
+      I enjoy learning HTML and CSS, building websites, and discovering
+      new ideas. My goal is to keep improving my skills and create
+      amazing things with technology.
+    </div>
+  </div>
 </section>
 
-<section id="work" style="padding-top:20px">
-<div class="label">(02) — Selected Work</div>
-<div class="big">Selected <em>Work</em></div>
-<div class="work">
-<a class="project" href="https://jiya2012.github.io/portfolio/"><div class="yr">2026</div><div><h3>Portfolio®</h3><p>Creative portfolio — HTML, CSS, JavaScript, Animation</p></div><div class="arrow">↗</div></a>
-<a class="project" href="#contact"><div class="yr">2026</div><div><h3>AI Auto-Reply</h3><p>AI automation for form enquiries — n8n, Make, AI Models</p></div><div class="arrow">↗</div></a>
-<a class="project" href="#skills"><div class="yr">2026</div><div><h3>Motion Lab</h3><p>Hover, scroll, parallax and 3D animation experiments — GSAP, AOS</p></div><div class="arrow">↗</div></a>
-<a class="project" href="#contact"><div class="yr">Soon</div><div><h3>Next Project</h3><p>Your brand could be here — let us build it together</p></div><div class="arrow">↗</div></a>
-</div>
+<section id="skills">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>My <span class="gradient">Skills</span></h2>
+      <p>Technologies and skills I'm exploring.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill reveal">
+        <div class="icon">🌐</div>
+        <h3>HTML</h3>
+        <p>Web structure</p>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">🎨</div>
+        <h3>CSS</h3>
+        <p>Creative styling</p>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">💻</div>
+        <h3>Web Design</h3>
+        <p>Visual creativity</p>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">🤖</div>
+        <h3>AI Learning</h3>
+        <p>Exploring technology</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="skills" style="padding-top:20px">
-<div class="label">(03) — What I Do</div>
-<div class="big">Skills <em>and</em> Services</div>
-<div class="skills">
-<div class="skill"><h3>Web<br>Design</h3><p>Bold, modern, award-style layouts that stand out.</p></div>
-<div class="skill"><h3>Motion<br>Animation</h3><p>GSAP, scroll effects, parallax, micro-interactions.</p></div>
-<div class="skill"><h3>AI<br>Automation</h3><p>Auto-replies and smart workflows with AI tools.</p></div>
-<div class="skill"><h3>Responsive<br>Build</h3><p>Perfect on mobile, tablet and desktop. Fast loading.</p></div>
-</div>
+<section id="projects">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Featured <span class="gradient">Projects</span></h2>
+      <p>A place to showcase my creative work.</p>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project reveal">
+        <span class="project-number">PROJECT 01</span>
+        <h3>My Portfolio</h3>
+        <p>A personal website to introduce myself, share my skills, and showcase my work.</p>
+        <a href="https://github.com/jiya2012" target="_blank" rel="noopener">View GitHub ↗</a>
+      </article>
+
+      <article class="project reveal">
+        <span class="project-number">PROJECT 02</span>
+        <h3>Creative Web Design</h3>
+        <p>A space for my experiments with layouts, colors, typography, and responsive design.</p>
+        <a href="https://github.com/jiya2012" target="_blank" rel="noopener">View GitHub ↗</a>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section class="dark">
-<div class="label">(04) — Numbers</div>
-<div class="big">Small portfolio,<br><em>big</em> ambition.</div>
-<div class="stats">
-<div class="stat"><h3>10+</h3><p>Projects</p></div>
-<div class="stat"><h3>15+</h3><p>Animations</p></div>
-<div class="stat"><h3>100%</h3><p>Responsive</p></div>
-<div class="stat"><h3>24/7</h3><p>AI Working</p></div>
-</div>
+<section id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <h2>Let's Create Something <span class="gradient">Amazing!</span></h2>
+      <p>
+        Have an idea or want to explore my work?
+        Visit my GitHub profile and see what I'm creating.
+      </p>
+      <a href="https://github.com/jiya2012" target="_blank" rel="noopener" class="btn btn-primary">
+        Visit My GitHub ↗
+      </a>
+    </div>
+  </div>
 </section>
-
-<div class="contact" id="contact">
-<div class="label">(05) — Got a project?</div>
-<div class="big">Let's Talk</div>
-<a class="mail" href="https://github.com/jiya2012">github.com/jiya2012</a>
-<a class="btn" href="https://github.com/jiya2012">Start a Project ↗</a>
-</div>
+</main>
 
 <footer>
-<div>©2026 Javaria Rajab</div>
-<div>Lahore, Pakistan</div>
-<div>Designed and Built by Me</div>
+  © 2026 Javaria Rajab · Made with creativity and code ✨
 </footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
 </body>
 </html>
